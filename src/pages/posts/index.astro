@@ -1,0 +1,20 @@
+---
+import "../../styles/global.css";
+import Layout from "../../layouts/Layout.astro";
+import getContent from "../../utils/getContent";
+
+const content = await getContent();
+---
+
+<Layout>
+  <h1>List of posts</h1>
+  <ul>
+    {content.map((item) => {
+      return (
+        <li>
+          <a href={item.slug}>{item.title}</a>
+        </li>
+      );
+    })}
+  </ul>
+</Layout>

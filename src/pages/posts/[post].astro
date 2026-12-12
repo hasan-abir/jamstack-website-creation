@@ -1,0 +1,22 @@
+---
+import "../../styles/global.css";
+import Layout from "../../layouts/Layout.astro";
+import getContent from "../../utils/getContent";
+
+export async function getStaticPaths() {
+  const content = await getContent();
+
+  const listOfParams: { params: { post: string } }[] = content.map((item) => ({
+    params: { post: item.slug },
+  }));
+
+  return listOfParams;
+}
+
+const { post } = Astro.params;
+---
+
+<Layout>
+  <h1>Post: {post}</h1>
+  <a href="/posts">All Posts</a>
+</Layout>
