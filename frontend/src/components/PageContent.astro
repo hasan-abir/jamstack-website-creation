@@ -1,0 +1,11 @@
+---
+import type { StoryblokBlockData } from "@storyblok/astro";
+import { StoryblokBlock } from "../storyblok";
+const { block } = Astro.props;
+---
+
+<main>
+  {block.body?.map((nestedBlock: StoryblokBlockData) => (
+    <StoryblokBlock block={nestedBlock} />
+  ))}
+</main>

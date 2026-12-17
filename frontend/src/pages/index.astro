@@ -2,10 +2,22 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import Test from "../components/Test";
+import { apiClient, StoryblokBlock } from "../storyblok";
+
+const { data } = await apiClient.stories.get("home", {
+  query: { version: "draft" },
+});
+
+const story = data?.story;
+
+if (!story) {
+  return new Response(null, { status: 404 });
+}
 ---
 
 <Layout>
   <Test client:load heading="Counters" />
   <br />
   <a href="/posts">Posts</a>
+  <StoryblokBlock block={story.content} />
 </Layout>
