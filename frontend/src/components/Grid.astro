@@ -1,0 +1,16 @@
+---
+import type { StoryblokBlockData } from "@storyblok/astro";
+interface Props {
+  block: StoryblokBlockData<Grid>;
+}
+
+const { block } = Astro.props;
+---
+
+<main>
+  <div>
+    {block.columns.map((feature) => {
+      return <p>{feature.name}</p>;
+    })}
+  </div>
+</main>
