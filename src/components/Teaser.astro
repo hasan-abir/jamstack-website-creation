@@ -10,6 +10,6 @@ const { block } = Astro.props;
 ---
 
 <main>
-  <p>{block.headline}</p>
-  <div set:html={renderRichText(block.body)} />
+  <!-- <p>{block.headline}</p> -->
+  <div class="rich-text" set:html={renderRichText(block.body)} />
 </main>
