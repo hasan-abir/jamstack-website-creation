@@ -82,5 +82,9 @@ blockquote {
 }
 
 code {
-  @apply p-2 rounded-md border-2 border-gray-400;
+  @apply block p-2 my-4 rounded-md bg-gray-700 text-blue-200;
+}
+
+p > code {
+  @apply float-left mx-4;
 }
